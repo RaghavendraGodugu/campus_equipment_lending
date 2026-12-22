@@ -14,3 +14,6 @@ build/
 # Environment files
 .env
 application-local.properties
+
+# Database backup
+*.sql
