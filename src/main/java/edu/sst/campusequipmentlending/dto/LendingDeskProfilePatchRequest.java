@@ -1,15 +1,20 @@
 package edu.sst.campusequipmentlending.dto;
 
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.*;
 import java.util.List;
-import java.util.Objects;
 
 public class LendingDeskProfilePatchRequest {
 
+    @Size(min = 2, max = 100, message = "Desk name must be between 2 and 100 characters after trimming")
     private String deskName;
+
+    @Size(max = 254, message = "Email must not exceed 254 characters")
     private String email;
+
+    @Size(min = 5, max = 1000, message = "Equipment summary must be between 5 and 1000 characters after trimming")
     private String equipmentSummary;
+
+    @Size(min = 0, max = 10, message = "Supported categories must have between 0 and 10 elements")
     private List<String> supportedCategories;
 
     public String getDeskName() { return deskName; }
@@ -27,20 +32,4 @@ public class LendingDeskProfilePatchRequest {
     public List<String> getSupportedCategories() { return supportedCategories; }
 
     public void setSupportedCategories(List<String> supportedCategories) { this.supportedCategories = supportedCategories; }
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != getClass()) return false;
-        LendingDeskProfilePatchRequest that = (LendingDeskProfilePatchRequest) o;
-        return Objects.equals(deskName, that.deskName) &&
-                Objects.equals(email, that.email) &&
-                Objects.equals(equipmentSummary, that.equipmentSummary) &&
-                Objects.equals(supportedCategories, that.supportedCategories);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(deskName, email, equipmentSummary, supportedCategories);
-    }
 }

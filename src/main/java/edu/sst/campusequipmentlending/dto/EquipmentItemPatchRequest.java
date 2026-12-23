@@ -1,13 +1,20 @@
 package edu.sst.campusequipmentlending.dto;
 
+import jakarta.validation.constraints.*;
 import java.util.List;
-import java.util.Objects;
 
 public class EquipmentItemPatchRequest {
 
+    @Size(min = 2, max = 100, message = "Asset name must be between 2 and 100 characters after trimming")
     private String assetName;
+
+    @Size(min = 5, max = 1000, message = "Description must be between 5 and 1000 characters after trimming")
     private String description;
+
+    @Size(min = 0, max = 10, message = "Categories must have between 0 and 10 elements")
     private List<String> categories;
+
+    @Positive(message = "Owner ID must be a positive integer")
     private Long ownerId;
 
     public String getAssetName() { return assetName; }
@@ -25,20 +32,4 @@ public class EquipmentItemPatchRequest {
     public Long getOwnerId() { return ownerId; }
 
     public void setOwnerId(Long ownerId) { this.ownerId = ownerId; }
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != getClass()) return false;
-        EquipmentItemPatchRequest that = (EquipmentItemPatchRequest) o;
-        return Objects.equals(assetName, that.assetName) &&
-                Objects.equals(description, that.description) &&
-                Objects.equals(categories, that.categories) &&
-                Objects.equals(ownerId, that.ownerId);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(assetName, description, categories, ownerId);
-    }
 }
